@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aswin | AI Developer Portfolio</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #020617;
+        --bg-soft: #0b1220;
+        --card: #020617;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.15);
+        --accent-strong: #0ea5e9;
+        --text: #e5e7eb;
+        --text-muted: #9ca3af;
+        --border-subtle: rgba(148, 163, 184, 0.2);
+        --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+        --radius-lg: 18px;
+        --radius-pill: 999px;
+        --nav-height: 70px;
+
+        /* Robot sizing */
+        --robot-size: 140px;
+        --robot-accent: #22d3ee;
+        --robot-metal: #94a3b8;
+        --robot-dark: #0b1120;
+        --bubble-bg: rgba(2, 6, 23, 0.92);
+        --bubble-border: rgba(56, 189, 248, 0.55);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        background: radial-gradient(
+            circle at top left,
+            #0f172a 0,
+            transparent 55%
+          ),
+          radial-gradient(circle at bottom right, #020617 0, transparent 55%),
+          linear-gradient(135deg, #020617 0%, #020617 45%, #020617 100%);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Subtle background blobs */
+      .bg-orb {
+        position: fixed;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.5;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .bg-orb.orb-1 {
+        top: -120px;
+        left: -80px;
+        background: #22d3ee;
+        animation: float-orb 18s ease-in-out infinite alternate;
+      }
+
+      .bg-orb.orb-2 {
+        bottom: -160px;
+        right: -100px;
+        background: #4f46e5;
+        animation: float-orb 22s ease-in-out infinite alternate-reverse;
+      }
+
+      @keyframes float-orb {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        100% {
+          transform: translate3d(60px, -40px, 0) scale(1.1);
+        }
+      }
+
+      /* Custom cursor (hidden on touch devices) */
+      .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        transition: transform 0.15s ease-out, background-color 0.15s ease-out,
+          border-color 0.15s ease-out, opacity 0.2s ease-out;
+        mix-blend-mode: screen;
+        z-index: 9999;
+        opacity: 0;
+      }
+
+      .custom-cursor--visible {
+        opacity: 0.9;
+      }
+
+      .custom-cursor--link-hover {
+        transform: translate(-50%, -50%) scale(1.9);
+        background-color: var(--accent);
+        border-color: transparent;
+        opacity: 0.9;
+      }
+
+      @media (pointer: coarse) {
+        .custom-cursor {
+          display: none;
+        }
+      }
+
+      /* NAVIGATION */
+      nav {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        height: var(--nav-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 7%;
+        z-index: 1000;
+        backdrop-filter: blur(18px);
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 23, 42, 0.96),
+          rgba(15, 23, 42, 0.86),
+          transparent
+        );
+        border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      }
+
+      nav h1 {
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        font-size: 1.3rem;
+        text-transform: uppercase;
+      }
+
+      nav h1 span {
+        color: #e5e7eb;
+        font-weight: 400;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        padding: 6px 12px;
+        border-radius: var(--radius-pill);
+        border: 1px solid transparent;
+        transition: color 0.2s ease, background-color 0.2s ease,
+          border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      nav ul li a:hover,
+      nav ul li a:focus-visible {
+        color: #f9fafb;
+        background: rgba(15, 23, 42, 0.7);
+        border-color: rgba(148, 163, 184, 0.5);
+        transform: translateY(-1px);
+        outline: none;
+      }
+
+      nav .nav-cta {
+        background: radial-gradient(circle at 0 0, #22d3ee, #0ea5e9);
+        color: #0b1120;
+        font-weight: 600;
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4),
+          0 12px 35px rgba(56, 189, 248, 0.45);
+      }
+
+      /* Mobile nav */
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        border-radius: 999px;
+        padding: 6px 10px;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 800px) {
+        nav {
+          padding-inline: 5%;
+        }
+
+        nav ul {
+          position: absolute;
+          top: var(--nav-height);
+          right: 5%;
+          flex-direction: column;
+          align-items: flex-start;
+          background: rgba(15, 23, 42, 0.96);
+          border-radius: 18px;
+          padding: 12px 14px;
+          margin-top: 8px;
+          box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+          transform-origin: top right;
+          transform: scale(0.9);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
+        nav ul.nav-open {
+          opacity: 1;
+          transform: scale(1);
+          pointer-events: auto;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .nav-toggle span {
+          display: inline-block;
+          width: 16px;
+          height: 2px;
+          background: var(--text);
+          position: relative;
+        }
+
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+          content: "";
+          position: absolute;
+          inset-inline: 0;
+          height: 2px;
+          background: var(--text);
+        }
+
+        .nav-toggle span::before {
+          top: -5px;
+        }
+        .nav-toggle span::after {
+          top: 5px;
+        }
+      }
+
+      /* SECTIONS */
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding-inline: 7%;
+      }
+
+      section {
+        min-height: 100vh;
+        padding-top: calc(var(--nav-height) + 56px);
+        padding-bottom: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      section h2 {
+        font-size: clamp(1.8rem, 4vw, 2.3rem);
+        margin-bottom: 14px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #f9fafb;
+      }
+
+      section h2::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 2px;
+        margin-top: 6px;
+        border-radius: 999px;
+        background: linear-gradient(to right, var(--accent), transparent);
+      }
+
+      section p {
+        color: var(--text-muted);
+        max-width: 640px;
+        line-height: 1.7;
+        font-size: 0.98rem;
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* HOME */
+      #home {
+        gap: 32px;
+      }
+
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+        gap: 40px;
+        align-items: center;
+      }
+
+      @media (max-width: 880px) {
+        .hero-layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 28px;
+        }
+      }
+
+      .hero-heading {
+        font-size: clamp(2.3rem, 5vw, 3rem);
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+
+      .hero-heading span {
+        background: linear-gradient(120deg, #22d3ee, #a855f7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-subtitle {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        margin-bottom: 18px;
+        color: var(--text-muted);
+      }
+
+      .hero-pill {
+        border-radius: 999px;
+        padding: 4px 12px;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        background: rgba(15, 23, 42, 0.8);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+
+      .hero-meta span {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px dashed rgba(148, 163, 184, 0.5);
+      }
+
+      .hero-card {
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.1),
+            transparent
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(129, 140, 248, 0.15),
+            transparent
+          ),
+          #020617;
+        border-radius: 28px;
+        padding: 24px 22px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: var(--shadow-soft);
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        font-size: 0.8rem;
+      }
+
+      .hero-metric {
+        padding: 12px 14px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .hero-metric-label {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+      }
+      .hero-metric-value {
+        color: #e5e7eb;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .hero-orbit {
+        position: absolute;
+        inset: 6px;
+        border-radius: 24px;
+        border: 1px dashed rgba(56, 189, 248, 0.4);
+        opacity: 0.5;
+        transform: rotate(1deg);
+        pointer-events: none;
+      }
+
+      .hero-orbit::before {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.8);
+        animation: orbit 14s linear infinite;
+        transform-origin: 50% 220px;
+      }
+
+      @keyframes orbit {
+        from {
+          transform: rotate(0deg) translateX(0);
+        }
+        to {
+          transform: rotate(360deg) translateX(0);
+        }
+      }
+
+      /* SKILLS */
+      #skills {
+        gap: 24px;
+      }
+      .skills-intro {
+        max-width: 620px;
+      }
+
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+      }
+
+      .skill-card {
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.12),
+            transparent
+          ),
+          #020617;
+        padding: 16px 16px 18px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        text-align: left;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.24s ease, box-shadow 0.24s ease,
+          border-color 0.24s ease, background 0.24s ease;
+        cursor: pointer;
+      }
+
+      .skill-card::after {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: conic-gradient(
+          from 180deg,
+          transparent,
+          rgba(56, 189, 248, 0.4),
+          transparent 30%
+        );
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .skill-name {
+        position: relative;
+        z-index: 1;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #f9fafb;
+      }
+      .skill-tagline {
+        position: relative;
+        z-index: 1;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .skill-chip {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        font-size: 0.72rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--accent-strong);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        z-index: 1;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-6px) translateZ(0);
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+        border-color: rgba(56, 189, 248, 0.7);
+        background: radial-gradient(
+            circle at top,
+            rgba(56, 189, 248, 0.22),
+            transparent
+          ),
+          #020617;
+      }
+
+      .skill-card:hover::after {
+        opacity: 1;
+      }
+
+      .skill-card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-color: rgba(56, 189, 248, 0.9);
+      }
+
+      /* PROJECTS */
+      #projects {
+        gap: 26px;
+      }
+      .projects-wrapper {
+        display: grid;
+        gap: 18px;
+      }
+
+      .project-card {
+        background: radial-gradient(
+            circle at top right,
+            rgba(56, 189, 248, 0.16),
+            transparent
+          ),
+          #020617;
+        padding: 18px 18px 20px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.25s ease, box-shadow 0.25s ease,
+          border-color 0.25s ease, background 0.25s ease;
+        cursor: pointer;
+      }
+
+      .project-card::before {
+        content: "";
+        position: absolute;
+        inset-inline: -40%;
+        top: -80%;
+        height: 140%;
+        background: radial-gradient(
+          circle at center,
+          rgba(56, 189, 248, 0.55),
+          transparent 60%
+        );
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+
+      .project-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .project-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        background: linear-gradient(120deg, #22d3ee, #a855f7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        letter-spacing: 0.02em;
+      }
+
+      .project-pill {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .project-body {
+        position: relative;
+        z-index: 1;
+        color: var(--text-muted);
+        font-size: 0.93rem;
+        line-height: 1.6;
+        margin-top: 4px;
+      }
+
+      .project-tags {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        font-size: 0.78rem;
+      }
+
+      .tag {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        color: var(--accent-strong);
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.95);
+        border-color: rgba(56, 189, 248, 0.9);
+        background: radial-gradient(
+            circle at top right,
+            rgba(56, 189, 248, 0.24),
+            transparent
+          ),
+          #020617;
+      }
+
+      .project-card:hover::before {
+        opacity: 0.85;
+        transform: translateY(0);
+      }
+
+      .project-card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-color: rgba(56, 189, 248, 0.9);
+      }
+
+      /* INTERNSHIPS */
+      #internships {
+        gap: 24px;
+      }
+      .internships-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .internship {
+        background: #020617;
+        padding: 18px 18px 20px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.22s ease, box-shadow 0.22s ease,
+          border-color 0.22s ease, background 0.22s ease;
+        cursor: pointer;
+      }
+
+      .internship::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        top: 0;
+        height: 2px;
+        background: linear-gradient(to right, var(--accent), transparent);
+        opacity: 0.7;
+      }
+
+      .internship:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.95);
+        border-color: rgba(56, 189, 248, 0.7);
+        background: radial-gradient(
+            circle at top,
+            rgba(56, 189, 248, 0.15),
+            transparent
+          ),
+          #020617;
+      }
+
+      .internship h3 {
+        font-size: 1rem;
+        margin-bottom: 4px;
+        color: #e5e7eb;
+      }
+      .internship-role {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+
+      .highlight {
+        color: var(--accent-strong);
+        font-weight: 600;
+      }
+
+      .internship-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .internship-skill-tag {
+        font-size: 0.78rem;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(56, 189, 248, 0.55);
+        color: #e5e7eb;
+      }
+
+      .internship:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-color: rgba(56, 189, 248, 0.9);
+      }
+
+      /* CONTACT */
+      #contact {
+        gap: 20px;
+      }
+
+      #contact .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 24px;
+        align-items: flex-start;
+      }
+
+      @media (max-width: 768px) {
+        #contact .contact-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .contact-card {
+        background: #020617;
+        padding: 18px 18px 20px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+      }
+
+      .contact-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .contact-value {
+        font-size: 0.95rem;
+      }
+
+      #contact a {
+        color: var(--accent-strong);
+        text-decoration: none;
+        font-weight: 600;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding-bottom: 2px;
+      }
+
+      #contact a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(to right, var(--accent), transparent);
+        transform-origin: left;
+        transform: scaleX(0.3);
+        opacity: 0.7;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      #contact a:hover::after,
+      #contact a:focus-visible::after {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+
+      #contact a:hover,
+      #contact a:focus-visible {
+        outline: none;
+        color: #f9fafb;
+      }
+
+      .email-highlight {
+        color: var(--accent-strong);
+        font-weight: 700;
+        word-break: break-all;
+      }
+
+      .contact-note {
+        font-size: 0.86rem;
+        color: var(--text-muted);
+        margin-top: 10px;
+      }
+
+      /* Accessibility focus defaults */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding-inline: 6%;
+        }
+        section {
+          padding-top: calc(var(--nav-height) + 40px);
+          padding-bottom: 64px;
+        }
+      }
+
+      /* ==========================
+       ROBOT GUIDE (Interactive)
+       ========================== */
+
+      /* Robot container: fixed bottom-right, responsive on mobile */
+      .robot-guide {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 1200;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        align-items: end;
+        pointer-events: none; /* enabled when active */
+      }
+
+      @media (max-width: 540px) {
+        .robot-guide {
+          left: 12px;
+          right: 12px;
+          bottom: 12px;
+        }
+      }
+
+      /* Speech bubble */
+      .robot-bubble {
+        width: min(420px, calc(100vw - 36px));
+        background: var(--bubble-bg);
+        border: 1px solid var(--bubble-border);
+        border-radius: 18px;
+        padding: 12px 12px 10px;
+        box-shadow: 0 26px 70px rgba(2, 6, 23, 0.75);
+        backdrop-filter: blur(14px);
+        transform: translateY(14px);
+        opacity: 0;
+        transition: transform 0.28s ease, opacity 0.28s ease;
+        pointer-events: auto;
+        position: relative;
+      }
+
+      .robot-bubble::after {
+        /* Bubble tail */
+        content: "";
+        position: absolute;
+        right: 48px;
+        bottom: -9px;
+        width: 18px;
+        height: 18px;
+        background: var(--bubble-bg);
+        border-right: 1px solid var(--bubble-border);
+        border-bottom: 1px solid var(--bubble-border);
+        transform: rotate(45deg);
+      }
+
+      @media (max-width: 540px) {
+        .robot-bubble::after {
+          right: 60px;
+        }
+      }
+
+      .robot-bubble-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .robot-bubble-title {
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+      }
+
+      .robot-bubble-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .robot-btn {
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: rgba(15, 23, 42, 0.7);
+        color: #e5e7eb;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 0.78rem;
+        cursor: pointer;
+        transition: transform 0.18s ease, border-color 0.18s ease,
+          background 0.18s ease;
+      }
+
+      .robot-btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(56, 189, 248, 0.6);
+        background: rgba(15, 23, 42, 0.95);
+      }
+
+      .robot-btn.primary {
+        background: radial-gradient(circle at 0 0, #22d3ee, #0ea5e9);
+        color: #0b1120;
+        font-weight: 700;
+        border-color: transparent;
+      }
+
+      .robot-btn.danger {
+        border-color: rgba(248, 113, 113, 0.55);
+        background: rgba(127, 29, 29, 0.25);
+      }
+
+      .robot-bubble-body {
+        color: #e5e7eb;
+        font-size: 0.92rem;
+        line-height: 1.55;
+      }
+
+      .robot-bubble-body p {
+        color: #e5e7eb;
+        max-width: none;
+        font-size: 0.92rem;
+        line-height: 1.55;
+      }
+
+      .robot-bubble-body .muted {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-top: 6px;
+      }
+
+      .robot-bubble-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .robot-chip {
+        font-size: 0.76rem;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        color: var(--accent);
+      }
+
+      /* Robot body (pure CSS) */
+      .robot {
+        width: var(--robot-size);
+        height: var(--robot-size);
+        position: relative;
+        margin-left: auto;
+        pointer-events: auto;
+        transform: translateY(18px);
+        opacity: 0;
+        transition: transform 0.28s ease, opacity 0.28s ease;
+        filter: drop-shadow(0 20px 40px rgba(2, 6, 23, 0.85));
+      }
+
+      .robot .head {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 92px;
+        height: 64px;
+        transform: translateX(-50%);
+        border-radius: 18px;
+        background: linear-gradient(
+          180deg,
+          rgba(148, 163, 184, 0.9),
+          rgba(71, 85, 105, 0.92)
+        );
+        border: 1px solid rgba(226, 232, 240, 0.18);
+        overflow: hidden;
+      }
+
+      .robot .head::before {
+        /* scanning highlight */
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: conic-gradient(
+          from 180deg,
+          transparent,
+          rgba(34, 211, 238, 0.45),
+          transparent 30%
+        );
+        opacity: 0.35;
+        transform: rotate(15deg);
+      }
+
+      .robot .visor {
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        width: 66px;
+        height: 22px;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: rgba(2, 6, 23, 0.9);
+        border: 1px solid rgba(56, 189, 248, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .robot .eye {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--robot-accent);
+        box-shadow: 0 0 14px rgba(34, 211, 238, 0.85);
+        animation: blink 5.2s ease-in-out infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        92%,
+        100% {
+          transform: scaleY(1);
+        }
+        94% {
+          transform: scaleY(0.15);
+        }
+        96% {
+          transform: scaleY(1);
+        }
+      }
+
+      .robot .antenna {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        width: 2px;
+        height: 14px;
+        transform: translateX(-50%);
+        background: rgba(148, 163, 184, 0.9);
+      }
+
+      .robot .antenna::after {
+        content: "";
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        width: 10px;
+        height: 10px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: var(--robot-accent);
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.95);
+      }
+
+      .robot .body {
+        position: absolute;
+        top: 62px;
+        left: 50%;
+        width: 102px;
+        height: 78px;
+        transform: translateX(-50%);
+        border-radius: 22px;
+        background: linear-gradient(
+          180deg,
+          rgba(15, 23, 42, 0.95),
+          rgba(2, 6, 23, 0.95)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.22);
+      }
+
+      .robot .core {
+        position: absolute;
+        top: 18px;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translateX(-50%);
+        border-radius: 16px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(34, 211, 238, 0.9),
+          rgba(14, 165, 233, 0.2)
+        );
+        border: 1px solid rgba(56, 189, 248, 0.55);
+        box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.18);
+      }
+
+      .robot .arm {
+        position: absolute;
+        top: 70px;
+        width: 32px;
+        height: 16px;
+        background: rgba(148, 163, 184, 0.7);
+        border-radius: 999px;
+        border: 1px solid rgba(226, 232, 240, 0.18);
+        transform-origin: 8px 8px;
+      }
+
+      .robot .arm.left {
+        left: 6px;
+      }
+      .robot .arm.right {
+        right: 6px;
+        transform-origin: 24px 8px;
+      }
+
+      .robot .hand {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 6px;
+        background: rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        top: 1px;
+      }
+
+      .robot .arm.left .hand {
+        right: -6px;
+      }
+      .robot .arm.right .hand {
+        left: -6px;
+      }
+
+      .robot .shadow {
+        position: absolute;
+        left: 50%;
+        bottom: -10px;
+        width: 110px;
+        height: 18px;
+        transform: translateX(-50%);
+        background: radial-gradient(
+          circle,
+          rgba(2, 6, 23, 0.9),
+          transparent 70%
+        );
+        filter: blur(2px);
+        opacity: 0.7;
+      }
+
+      /* Robot visible state */
+      .robot-guide.active {
+        pointer-events: none;
+      }
+      .robot-guide.active .robot,
+      .robot-guide.active .robot-bubble {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      /* Wave animation toggled via class */
+      .robot.waving .arm.right {
+        animation: wave 0.65s ease-in-out 0s 4;
+        background: rgba(34, 211, 238, 0.6);
+        border-color: rgba(56, 189, 248, 0.65);
+      }
+
+      @keyframes wave {
+        0% {
+          transform: rotate(12deg);
+        }
+        50% {
+          transform: rotate(-22deg);
+        }
+        100% {
+          transform: rotate(12deg);
+        }
+      }
+
+      /* Subtle talk "pulse" for the core */
+      .robot.talking .core {
+        animation: core-pulse 0.9s ease-in-out infinite;
+      }
+
+      @keyframes core-pulse {
+        0%,
+        100% {
+          transform: translateX(-50%) scale(1);
+          filter: brightness(1);
+        }
+        50% {
+          transform: translateX(-50%) scale(1.05);
+          filter: brightness(1.25);
+        }
+      }
+
+      /* Reduced motion support */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto;
+        }
+        .bg-orb.orb-1,
+        .bg-orb.orb-2 {
+          animation: none;
+        }
+        .reveal {
+          transition: none;
+        }
+        .custom-cursor {
+          transition: none;
+        }
+        .robot,
+        .robot-bubble {
+          transition: none;
+        }
+        .robot .eye {
+          animation: none;
+        }
+        .robot.waving .arm.right {
+          animation: none;
+        }
+        .robot.talking .core {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Subtle background shapes -->
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <!-- Custom cursor -->
+    <div class="custom-cursor" aria-hidden="true"></div>
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Primary navigation">
+      <h1><span>| Aswin R</span></h1>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+      >
+        Menu <span></span>
+      </button>
+
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#internships">Internships</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- HOME -->
+      <section id="home" aria-labelledby="home-heading">
+        <div class="hero-layout reveal">
+          <div>
+            <h2 id="home-heading" class="hero-heading">
+              Hello, I'm <span>Aswin R</span>
+            </h2>
+            <div class="hero-subtitle">
+              <span>Professional AI Developer</span>
+              <span class="hero-pill">AI &amp; Data Science</span>
+            </div>
+            <p>
+              AI &amp; Data Science Enthusiast | Java Developer | Web Developer.
+              I build intelligent, data-driven solutions and modern web
+              experiences that feel fast, intuitive, and reliable across all
+              devices.
+            </p>
+            <div class="hero-meta">
+              <span>AI &amp; ML Projects</span>
+              <span>End-to-End Web Apps</span>
+              <span>Clean, Maintainable Code</span>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Quick profile snapshot">
+            <div class="hero-orbit" aria-hidden="true"></div>
+            <div class="hero-grid">
+              <div class="hero-metric">
+                <span class="hero-metric-label">Core Stack</span>
+                <span class="hero-metric-value">Python, Java, SQL</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-label">AI Focus</span>
+                <span class="hero-metric-value">ML, NLP, Analytics</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-label">Version Control</span>
+                <span class="hero-metric-value">Git &amp; GitHub</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-label">Workflow</span>
+                <span class="hero-metric-value">Clean, Reproducible</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">My Skills</h2>
+        <p class="skills-intro">
+          A focused stack across AI, backend logic, and data tools, ensuring
+          solutions that are both intelligent and production-ready.
+        </p>
+
+        <div class="skills-container reveal">
+          <article
+            class="skill-card"
+            data-robot-key="skill_python"
+            tabindex="0"
+            role="button"
+            aria-label="Skill: Python Programming, click to hear robot explanation"
+          >
+            <span class="skill-chip">AI Core</span>
+            <div class="skill-name">Python Programming</div>
+            <div class="skill-tagline">
+              Data analysis, ML pipelines, automation scripts.
+            </div>
+          </article>
+
+          <article
+            class="skill-card"
+            data-robot-key="skill_java"
+            tabindex="0"
+            role="button"
+            aria-label="Skill: Java Programming, click to hear robot explanation"
+          >
+            <span class="skill-chip">Backend</span>
+            <div class="skill-name">Java Programming</div>
+            <div class="skill-tagline">
+              Robust logic, APIs, and scalable services.
+            </div>
+          </article>
+
+          <article
+            class="skill-card"
+            data-robot-key="skill_sql"
+            tabindex="0"
+            role="button"
+            aria-label="Skill: SQL, click to hear robot explanation"
+          >
+            <span class="skill-chip">Data</span>
+            <div class="skill-name">SQL</div>
+            <div class="skill-tagline">
+              Data modeling, querying, and reporting.
+            </div>
+          </article>
+
+          <article
+            class="skill-card"
+            data-robot-key="skill_git"
+            tabindex="0"
+            role="button"
+            aria-label="Skill: Git and GitHub, click to hear robot explanation"
+          >
+            <span class="skill-chip">Collab</span>
+            <div class="skill-name">Git &amp; GitHub</div>
+            <div class="skill-tagline">
+              Version control, branching, and reviews.
+            </div>
+          </article>
+
+          <article
+            class="skill-card"
+            data-robot-key="skill_excel"
+            tabindex="0"
+            role="button"
+            aria-label="Skill: Excel, click to hear robot explanation"
+          >
+            <span class="skill-chip">Analysis</span>
+            <div class="skill-name">Excel</div>
+            <div class="skill-tagline">
+              Data cleaning, dashboards, quick insights.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+
+        <div class="projects-wrapper reveal">
+          <article
+            class="project-card"
+            data-robot-key="project1"
+            tabindex="0"
+            role="button"
+            aria-label="Project 1: Sentiment Analysis using BERT, click to hear robot explanation"
+          >
+            <div class="project-header">
+              <h3 class="project-title">Sentiment Analysis using BERT</h3>
+              <span class="project-pill">AI / NLP</span>
+            </div>
+            <p class="project-body">
+              Built an AI model to classify vaccination sentiment as Positive,
+              Negative, or Neutral using Python and modern transformer-based
+              Machine Learning.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">BERT</span>
+              <span class="tag">NLP</span>
+              <span class="tag">Model Deployment</span>
+            </div>
+          </article>
+
+          <article
+            class="project-card"
+            data-robot-key="project2"
+            tabindex="0"
+            role="button"
+            aria-label="Project 2: Titanic Survival Prediction, click to hear robot explanation"
+          >
+            <div class="project-header">
+              <h3 class="project-title">Titanic Survival Prediction</h3>
+              <span class="project-pill">ML / Analytics</span>
+            </div>
+            <p class="project-body">
+              Implemented Logistic Regression and Decision Trees to predict
+              passenger survival, focusing on clean feature engineering,
+              evaluation, and interpretability.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Logistic Regression</span>
+              <span class="tag">Decision Trees</span>
+              <span class="tag">Python</span>
+            </div>
+          </article>
+
+          <article
+            class="project-card"
+            data-robot-key="project3"
+            tabindex="0"
+            role="button"
+            aria-label="Project 3: CGPA Calculator, click to hear robot explanation"
+          >
+            <div class="project-header">
+              <h3 class="project-title">CGPA Calculator</h3>
+              <span class="project-pill">Web App</span>
+            </div>
+            <p class="project-body">
+              Web-based CGPA calculator built using HTML, CSS, and JavaScript
+              with a clean UI, instant calculations, and responsive design.
+            </p>
+            <div class="project-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">UX</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- INTERNSHIPS -->
+      <section id="internships" aria-labelledby="internships-heading">
+        <h2 id="internships-heading">Internships</h2>
+
+        <div class="internships-grid reveal">
+          <article
+            class="internship"
+            data-robot-key="intern_codesoft"
+            tabindex="0"
+            role="button"
+            aria-label="Internship: Data Science Intern at CodeSoft, click to hear robot explanation"
+          >
+            <h3>
+              Data Science Intern – <span class="highlight">CodeSoft</span>
+            </h3>
+            <p class="internship-role">
+              Focused on AI-driven insights and data visualization to support
+              decision making.
+            </p>
+            <p>
+              Worked on projects using
+              <span class="highlight">Python</span>,
+              <span class="highlight">Machine Learning</span>, and
+              <span class="highlight">Data Visualization</span>.
+            </p>
+            <div class="internship-skills">
+              <span class="internship-skill-tag">Python</span>
+              <span class="internship-skill-tag">Machine Learning</span>
+              <span class="internship-skill-tag">Pandas &amp; NumPy</span>
+              <span class="internship-skill-tag">Visualization</span>
+            </div>
+          </article>
+
+          <article
+            class="internship"
+            data-robot-key="intern_ideal"
+            tabindex="0"
+            role="button"
+            aria-label="Internship: Data Analysis Intern at Ideal Formatic Group of Companies, click to hear robot explanation"
+          >
+            <h3>
+              Data Analysis Intern –
+              <span class="highlight">Ideal Formatic Group of Companies</span>
+            </h3>
+            <p class="internship-role">
+              Turned raw business data into clear, actionable reports.
+            </p>
+            <p>
+              Worked with
+              <span class="highlight">Excel</span>,
+              <span class="highlight">SQL</span>,
+              <span class="highlight">Data Cleaning</span>, and
+              <span class="highlight">Reporting</span>.
+            </p>
+            <div class="internship-skills">
+              <span class="internship-skill-tag">Excel Dashboards</span>
+              <span class="internship-skill-tag">SQL Queries</span>
+              <span class="internship-skill-tag">Data Cleaning</span>
+              <span class="internship-skill-tag">Business Reporting</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact Me</h2>
+        <div class="contact-grid reveal">
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">
+                <span class="email-highlight">AS4403534@gmail.com</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 16px">
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value">
+                <a
+                  href="https://www.linkedin.com/in/aswin/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit My Profile
+                </a>
+              </div>
+            </div>
+
+            <p class="contact-note">
+              Open to AI, Data Science, and full‑stack opportunities where I can
+              build impactful, intelligent products.
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Working Style</div>
+            <p>
+              I care about readable code, reliable data pipelines, and
+              interfaces that feel effortless. If you have an idea that involves
+              AI, analytics, or modern web development, let's connect.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==========================
+       ROBOT GUIDE (UI)
+       ========================== -->
+    <div
+      class="robot-guide"
+      id="robotGuide"
+      aria-live="polite"
+      aria-label="Robot guide assistant"
+    >
+      <!-- Speech bubble -->
+      <div
+        class="robot-bubble"
+        id="robotBubble"
+        role="dialog"
+        aria-label="Robot explanation"
+      >
+        <div class="robot-bubble-header">
+          <div class="robot-bubble-title" id="robotBubbleTitle">
+            ROBOT GUIDE ONLINE
+          </div>
+          <div class="robot-bubble-controls">
+            <button
+              class="robot-btn"
+              id="robotWaveBtn"
+              type="button"
+              aria-label="Make robot wave"
+            >
+              Wave
+            </button>
+            <button
+              class="robot-btn"
+              id="robotSpeakBtn"
+              type="button"
+              aria-label="Toggle text to speech"
+            >
+              Speak: Off
+            </button>
+            <button
+              class="robot-btn danger"
+              id="robotCloseBtn"
+              type="button"
+              aria-label="Close robot guide"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+
+        <div class="robot-bubble-body" id="robotBubbleBody">
+          <p>
+            <strong>Tip:</strong> Click any project, skill, or internship and I
+            will explain it.
+          </p>
+          <p class="muted">I am lightweight. My ego is not.</p>
+        </div>
+
+        <div
+          class="robot-bubble-footer"
+          id="robotBubbleChips"
+          aria-label="Robot tags"
+        ></div>
+      </div>
+
+      <!-- Robot character (pure CSS) -->
+      <div class="robot" id="robotCharacter" aria-label="Robot character">
+        <div class="antenna" aria-hidden="true"></div>
+        <div class="head" aria-hidden="true">
+          <div class="visor" aria-hidden="true">
+            <span class="eye"></span>
+            <span class="eye"></span>
+          </div>
+        </div>
+        <div class="body" aria-hidden="true">
+          <div class="core"></div>
+        </div>
+        <div class="arm left" aria-hidden="true"><div class="hand"></div></div>
+        <div class="arm right" aria-hidden="true"><div class="hand"></div></div>
+        <div class="shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- JS for cursor, scroll, nav, robot -->
+    <script>
+      /* ==========================
+       Utilities
+       ========================== */
+
+      function prefersReducedMotion() {
+        return (
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        );
+      }
+
+      function toNarrationText(lines) {
+        return Array.isArray(lines) ? lines.join(" ") : String(lines || "");
+      }
+
+      /* ==========================
+       Custom cursor
+       ========================== */
+      (function initCustomCursor() {
+        const cursor = document.querySelector(".custom-cursor");
+        if (!cursor) return;
+
+        let cursorVisible = false;
+
+        function showCursor() {
+          if (!cursorVisible) {
+            cursorVisible = true;
+            cursor.classList.add("custom-cursor--visible");
+          }
+        }
+
+        /* document.addEventListener("mousemove", (e) => {
+          cursor.style.transform =
+            "translate(" + e.clientX + "px," + e.clientY + "px)";
+          showCursor();
+        });
+*/
+        document.addEventListener("mouseleave", () => {
+          cursorVisible = false;
+          cursor.classList.remove("custom-cursor--visible");
+        });
+
+        const hoverTargets = document.querySelectorAll(
+          "a, button, .skill-card, .project-card, .internship"
+        );
+
+        hoverTargets.forEach((el) => {
+          el.addEventListener("mouseenter", () =>
+            cursor.classList.add("custom-cursor--link-hover")
+          );
+          el.addEventListener("mouseleave", () =>
+            cursor.classList.remove("custom-cursor--link-hover")
+          );
+        });
+      })();
+
+      /* ==========================
+       Scroll reveal
+       ========================== */
+      (function initScrollReveal() {
+        const revealElements = document.querySelectorAll(".reveal");
+        const reduceMotion = prefersReducedMotion();
+
+        if (reduceMotion) {
+          revealElements.forEach((el) => el.classList.add("visible"));
+          return;
+        }
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.18 }
+          );
+
+          revealElements.forEach((el) => observer.observe(el));
+        } else {
+          revealElements.forEach((el) => el.classList.add("visible"));
+        }
+      })();
+
+      /* ==========================
+       Mobile nav toggle
+       ========================== */
+      (function initMobileNav() {
+        const toggle = document.querySelector(".nav-toggle");
+        const navList = document.querySelector("nav ul");
+        if (!toggle || !navList) return;
+
+        toggle.addEventListener("click", () =>
+          navList.classList.toggle("nav-open")
+        );
+        navList
+          .querySelectorAll("a")
+          .forEach((link) =>
+            link.addEventListener("click", () =>
+              navList.classList.remove("nav-open")
+            )
+          );
+      })();
+
+      /* ==========================
+       Robot Guide scripts
+       ========================== */
+      const ROBOT_SCRIPTS = {
+        project1: {
+          title: "Project 1: Sentiment Analysis using BERT",
+          lines: [
+            "Greetings, human reviewer.",
+            "This module uses BERT, a transformer-class language engine, to classify vaccination sentiment as Positive, Negative, or Neutral.",
+            "Innovation: contextual understanding—meaning is inferred through attention, like a swarm of micro-sensors tracking intent across the entire sentence.",
+            "Value: faster insight into public perception, with consistency that does not depend on caffeine levels.",
+          ],
+          chips: [
+            "Python",
+            "BERT",
+            "NLP",
+            "Transformer Attention",
+            "Sentiment Intelligence",
+          ],
+        },
+        project2: {
+          title: "Project 2: Titanic Survival Prediction",
+          lines: [
+            "Routing to probabilistic forecasting.",
+            "This project applies Logistic Regression and Decision Trees to predict survival outcomes.",
+            "Innovation: interpretable decision logic—transparent signals you can audit, not a mysterious black box humming in the corner.",
+            "Value: disciplined feature engineering and model comparison—like testing two navigation systems before takeoff.",
+          ],
+          chips: [
+            "Python",
+            "Machine Learning",
+            "Logistic Regression",
+            "Decision Trees",
+            "Evaluation",
+          ],
+        },
+        project3: {
+          title: "Project 3: CGPA Calculator",
+          lines: [
+            "Switching from prediction to precision interface.",
+            "A responsive CGPA calculator built with HTML, CSS, and JavaScript for instant results.",
+            "Innovation: lightweight UI logic—fast interaction, clean UX, and device-ready layout without heavy frameworks.",
+            "Value: practical utility—because numbers should compute faster than humans can doubt them.",
+          ],
+          chips: ["HTML", "CSS", "JavaScript", "Responsive UI", "UX"],
+        },
+        skill_python: {
+          title: "Skill: Python Programming",
+          lines: [
+            "Python is the primary command language of this portfolio.",
+            "It powers data analysis, machine learning pipelines, and automation—like a universal remote for intelligent systems.",
+            "Paired with libraries such as Pandas, NumPy, and scikit-learn, it turns raw data into structured signals efficiently.",
+          ],
+          chips: ["Python", "Pandas", "NumPy", "scikit-learn", "Automation"],
+        },
+        skill_java: {
+          title: "Skill: Java Programming",
+          lines: [
+            "Java handles the heavy lifting on the backend side of this brain.",
+            "It excels at building robust APIs and scalable services—like a reinforced exoskeleton for complex business logic.",
+            "Strong typing and mature ecosystems keep systems stable even when the traffic spikes.",
+          ],
+          chips: ["Java", "APIs", "OOP", "Backend Logic"],
+        },
+        skill_sql: {
+          title: "Skill: SQL",
+          lines: [
+            "SQL is the interrogation engine for stored knowledge.",
+            "It structures, filters, and aggregates data so that models and humans both receive clean, relevant answers.",
+            "Think of it as precise question-asking in database language—no small talk, just results.",
+          ],
+          chips: ["SQL", "Queries", "Joins", "Reporting"],
+        },
+        skill_git: {
+          title: "Skill: Git & GitHub",
+          lines: [
+            "Git and GitHub manage the timeline of this portfolio’s evolution.",
+            "Branches, commits, and pull requests keep experiments safe and history auditable.",
+            "In robotic terms: version control is how we avoid overwriting our own firmware mid-flight.",
+          ],
+          chips: ["Git", "GitHub", "Version Control", "Collaboration"],
+        },
+        skill_excel: {
+          title: "Skill: Excel",
+          lines: [
+            "Excel is the rapid-prototyping surface for analytics.",
+            "It is used for dashboards, quick aggregations, and sharing insights with non-technical stakeholders.",
+            "When not everything needs a full data pipeline, Excel acts as the nimble front-line analyst.",
+          ],
+          chips: ["Excel", "Dashboards", "Data Cleaning", "Reporting"],
+        },
+        intern_codesoft: {
+          title: "Internship: Data Science Intern – CodeSoft",
+          lines: [
+            "During the CodeSoft internship, the system was deployed in real-world conditions.",
+            "Python, Machine Learning, and Data Visualization were used to transform raw inputs into decision-ready outputs.",
+            "This is where theoretical models met live constraints—deadlines, noisy data, and real stakeholders.",
+          ],
+          chips: ["Python", "ML in Practice", "Visualization", "Applied AI"],
+        },
+        intern_ideal: {
+          title:
+            "Internship: Data Analysis Intern – Ideal Formatic Group of Companies",
+          lines: [
+            "At Ideal Formatic Group, the focus was on reliable data analysis at business scale.",
+            "Excel and SQL powered dashboards, cleaning routines, and recurring reports.",
+            "Outcome: cleaner data streams, clearer metrics, and fewer decisions based on guesswork.",
+          ],
+          chips: ["Excel", "SQL", "Data Cleaning", "Business Reporting"],
+        },
+      };
+
+      /* ==========================
+       Robot Guide module
+       ========================== */
+      const RobotGuide = (function createRobotGuide() {
+        const guideEl = document.getElementById("robotGuide");
+        const robotEl = document.getElementById("robotCharacter");
+        const bubbleTitleEl = document.getElementById("robotBubbleTitle");
+        const bubbleBodyEl = document.getElementById("robotBubbleBody");
+        const chipsEl = document.getElementById("robotBubbleChips");
+
+        const waveBtn = document.getElementById("robotWaveBtn");
+        const speakBtn = document.getElementById("robotSpeakBtn");
+        const closeBtn = document.getElementById("robotCloseBtn");
+
+        let ttsEnabled = false;
+        let activeUtterance = null;
+
+        function open() {
+          if (!guideEl) return;
+          guideEl.classList.add("active");
+        }
+
+        function close() {
+          stopSpeech();
+          guideEl.classList.remove("active");
+          robotEl.classList.remove("talking");
+          robotEl.classList.remove("waving");
+        }
+
+        function wave() {
+          if (prefersReducedMotion()) return;
+          robotEl.classList.remove("waving");
+          void robotEl.offsetWidth; // reflow
+          robotEl.classList.add("waving");
+        }
+
+        function setChips(chips) {
+          if (!chipsEl) return;
+          chipsEl.innerHTML = "";
+          (chips || []).forEach((label) => {
+            const span = document.createElement("span");
+            span.className = "robot-chip";
+            span.textContent = label;
+            chipsEl.appendChild(span);
+          });
+        }
+
+        function setMessage({ title, lines, chips }) {
+          open();
+
+          bubbleTitleEl.textContent = title || "ROBOT GUIDE";
+          bubbleBodyEl.innerHTML =
+            "<p>" + (lines || []).map(escapeHtml).join("</p><p>") + "</p>";
+          setChips(chips);
+          wave();
+
+          if (ttsEnabled) {
+            speak(toNarrationText(lines));
+          }
+        }
+
+        function toggleSpeech() {
+          ttsEnabled = !ttsEnabled;
+          speakBtn.textContent = "Speak: " + (ttsEnabled ? "On" : "Off");
+          if (!ttsEnabled) stopSpeech();
+        }
+
+        function speak(text) {
+          stopSpeech();
+
+          if (
+            !("speechSynthesis" in window) ||
+            !("SpeechSynthesisUtterance" in window)
+          ) {
+            bubbleBodyEl.insertAdjacentHTML(
+              "beforeend",
+              '<p class="muted">Text-to-speech not supported in this browser.</p>'
+            );
+            return;
+          }
+
+          const cleaned = String(text || "").trim();
+          if (!cleaned) return;
+
+          robotEl.classList.add("talking");
+
+          const utter = new SpeechSynthesisUtterance(cleaned);
+          utter.rate = 1.02;
+          utter.pitch = 1.05;
+          utter.volume = 1;
+
+          utter.onend = () => {
+            robotEl.classList.remove("talking");
+            activeUtterance = null;
+          };
+          utter.onerror = () => {
+            robotEl.classList.remove("talking");
+            activeUtterance = null;
+          };
+
+          activeUtterance = utter;
+          window.speechSynthesis.speak(utter);
+        }
+
+        function stopSpeech() {
+          try {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          } catch (e) {}
+          activeUtterance = null;
+          if (robotEl) robotEl.classList.remove("talking");
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+        }
+
+        function bindControls() {
+          if (waveBtn) waveBtn.addEventListener("click", wave);
+          if (speakBtn) speakBtn.addEventListener("click", toggleSpeech);
+          if (closeBtn) closeBtn.addEventListener("click", close);
+
+          if (robotEl) {
+            robotEl.addEventListener("click", () => {
+              wave();
+              if (ttsEnabled && activeUtterance == null) {
+                speak(bubbleBodyEl.textContent || "");
+              }
+            });
+          }
+        }
+
+        return { bindControls, setMessage, close };
+      })();
+
+      /* ==========================
+       Robot triggers (projects, skills, internships)
+       ========================== */
+      (function initRobotBindings() {
+        if (!RobotGuide) return;
+        RobotGuide.bindControls();
+
+        const triggers = document.querySelectorAll("[data-robot-key]");
+
+        function handleActivate(el) {
+          const key = el.getAttribute("data-robot-key");
+          const script = ROBOT_SCRIPTS[key];
+
+          if (!script) {
+            RobotGuide.setMessage({
+              title: "Robot Guide",
+              lines: [
+                "Attempted to load explanation script, but it was not found.",
+                "I will now log this to my internal embarrassment buffer.",
+              ],
+              chips: ["Diagnostic Mode"],
+            });
+            return;
+          }
+
+          RobotGuide.setMessage(script);
+        }
+
+        triggers.forEach((el) => {
+          el.addEventListener("click", () => handleActivate(el));
+
+          el.addEventListener("keydown", (e) => {
+            const isEnter = e.key === "Enter";
+            const isSpace = e.key === " " || e.key === "Spacebar";
+            if (isEnter || isSpace) {
+              e.preventDefault();
+              handleActivate(el);
+            }
+          });
+
+          el.addEventListener("mouseenter", () => {
+            if (prefersReducedMotion()) return;
+            const key = el.getAttribute("data-robot-key");
+            const script = ROBOT_SCRIPTS[key];
+            if (!script) return;
+
+            const preview = {
+              title: script.title,
+              lines: [script.lines[0] || ""],
+              chips: script.chips ? script.chips.slice(0, 3) : [],
+            };
+
+            const guideEl = document.getElementById("robotGuide");
+            if (guideEl && !guideEl.classList.contains("active")) {
+              const speakBtn = document.getElementById("robotSpeakBtn");
+              const previousLabel = speakBtn ? speakBtn.textContent : "";
+              RobotGuide.setMessage(preview);
+              if (speakBtn && previousLabel)
+                speakBtn.textContent = previousLabel;
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
